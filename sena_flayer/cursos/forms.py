@@ -43,7 +43,7 @@ class InscripcionForm(forms.ModelForm):
             'nombre_completo': forms.TextInput(attrs={'placeholder': 'Nombre completo'}),
             'numero_documento': forms.TextInput(attrs={'placeholder': 'Número de documento'}),
             'correo': forms.EmailInput(attrs={'placeholder': 'correo@ejemplo.com'}),
-            'celular': forms.TextInput(attrs={'placeholder': '3001234567'}),
+            'celular': forms.TextInput(attrs={'placeholder': '30012345677'}),
             'municipio': forms.TextInput(attrs={'placeholder': 'Municipio de residencia'}),
         }
 
