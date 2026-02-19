@@ -1,0 +1,86 @@
+<!-- ═══════════════════════════════════════════════════════
+     cursos/templates/cursos/inscripcion.html
+═══════════════════════════════════════════════════════ -->
+{% comment %}inscripcion.html{% endcomment %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscripción – {{ curso.nombre_curso }}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,sans-serif;background:#f0f4f0}
+  header{background:#006633;color:#fff;padding:14px 16px;text-align:center}
+  header h1{font-size:1.1rem}
+  header p{font-size:.85rem;color:#ffd200}
+  .container{max-width:480px;margin:20px auto;padding:0 12px 40px}
+  .miniatura{text-align:center;margin-bottom:16px}
+  .miniatura img{max-width:160px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .card{background:#fff;padding:20px;border-radius:12px;
+        box-shadow:0 4px 12px rgba(0,0,0,.1)}
+  label{display:block;font-weight:bold;font-size:.88rem;margin-bottom:4px;color:#333}
+  input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:6px;
+               margin-bottom:14px;font-size:1rem}
+  input[type=file]{padding:6px}
+  .check-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
+  .check-row input{width:auto;margin:0}
+  .check-row label{font-weight:normal;font-size:.85rem;color:#444}
+  .errorlist{color:#c00;font-size:.83rem;margin:-10px 0 10px 0;list-style:none}
+  button{width:100%;background:#006633;color:#fff;padding:14px;border:none;
+         border-radius:6px;font-size:1rem;cursor:pointer}
+  button:hover{background:#004d26}
+  .nota{font-size:.78rem;color:#888;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 SENA – Inscripción</h1>
+  <p>{{ curso.nombre_curso }} | Código: {{ curso.codigo_curso }}</p>
+</header>
+<div class="container">
+  {% if curso.flayer %}
+  <div class="miniatura">
+    <img src="{{ curso.flayer.url }}" alt="Flayer del curso">
+  </div>
+  {% endif %}
+  <div class="card">
+    <form method="post" enctype="multipart/form-data" id="formInscripcion">
+      {% csrf_token %}
+      {% for field in form %}
+        {% if field.name == 'autoriza_tratamiento' %}
+          <div class="check-row">
+            {{ field }}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          </div>
+        {% else %}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {% if field.name == 'documento_identidad' or field.name == 'permiso' %}
+            <p class="nota">Máximo 5MB – JPG, PNG o PDF</p>
+          {% endif %}
+          {{ field }}
+        {% endif %}
+        {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      {% endfor %}
+      <button type="submit" id="btnEnviar">Enviar inscripción</button>
+    </form>
+  </div>
+</div>
+<script>
+// Validación de tamaño de archivos en el cliente
+document.getElementById('formInscripcion').addEventListener('submit', function(e) {
+  var maxSize = 5 * 1024 * 1024;
+  var inputs = this.querySelectorAll('input[type="file"]');
+  for (var i = 0; i < inputs.length; i++) {
+    if (inputs[i].files.length > 0 && inputs[i].files[0].size > maxSize) {
+      e.preventDefault();
+      alert('El archivo "' + inputs[i].files[0].name + '" supera los 5MB permitidos.');
+      return;
+    }
+  }
+  document.getElementById('btnEnviar').disabled = true;
+  document.getElementById('btnEnviar').textContent = 'Enviando…';
+});
+</script>
+</body>
+</html>

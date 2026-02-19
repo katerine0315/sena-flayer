@@ -1,0 +1,50 @@
+<!-- ═══════════════════════════════════════════════════════
+     cursos/templates/cursos/flayer_preview.html
+═══════════════════════════════════════════════════════ -->
+{% comment %}flayer_preview.html{% endcomment %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista Previa del Flayer</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,sans-serif;background:#f0f4f0;min-height:100vh}
+  header{background:#006633;color:#fff;padding:16px 24px;display:flex;
+         justify-content:space-between;align-items:center}
+  header a{color:#ffd200;text-decoration:none;font-size:.9rem}
+  .container{max-width:600px;margin:32px auto;padding:0 16px;text-align:center}
+  .card{background:#fff;padding:24px;border-radius:12px;
+        box-shadow:0 4px 16px rgba(0,0,0,.1)}
+  h2{color:#006633;margin-bottom:20px}
+  img.flayer{max-width:100%;border-radius:8px;border:2px solid #ddd}
+  .btns{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+  a.btn{flex:1;display:block;padding:12px;border-radius:6px;text-decoration:none;
+        font-weight:bold;text-align:center;font-size:.95rem}
+  .btn-green{background:#006633;color:#fff}
+  .btn-yellow{background:#ffd200;color:#333}
+  .btn-gray{background:#eee;color:#333}
+  p.link{word-break:break-all;font-size:.85rem;color:#555;margin-top:16px;
+         background:#f5f5f5;padding:10px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <span>Vista Previa – {{ curso.nombre_curso }}</span>
+  <a href="{% url 'instructor' %}">Crear otro</a>
+</header>
+<div class="container">
+  <div class="card">
+    <h2>Flayer generado</h2>
+    <img class="flayer" src="{{ curso.flayer.url }}" alt="Flayer {{ curso.nombre_curso }}">
+    <div class="btns">
+      <a class="btn btn-green" href="{% url 'descargar_flayer' curso.codigo_curso %}">⬇ Descargar PNG</a>
+      <a class="btn btn-yellow" href="{{ url_formulario }}" target="_blank">📋 Ver formulario</a>
+      <a class="btn btn-gray" href="{% url 'instructor' %}">➕ Nuevo flayer</a>
+    </div>
+    <p class="link">Enlace de inscripción:<br><strong>{{ url_formulario }}</strong></p>
+  </div>
+</div>
+</body>
+</html>

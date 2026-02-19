@@ -1,0 +1,39 @@
+<!-- ═══════════════════════════════════════════════════════
+     cursos/templates/cursos/confirmacion.html
+═══════════════════════════════════════════════════════ -->
+{% comment %}confirmacion.html{% endcomment %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscripción confirmada – SENA</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,sans-serif;background:#006633;display:flex;
+       align-items:center;justify-content:center;min-height:100vh;padding:20px}
+  .card{background:#fff;padding:32px 24px;border-radius:12px;
+        max-width:420px;width:100%;text-align:center;
+        box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .check{font-size:3.5rem;margin-bottom:12px}
+  h2{color:#006633;margin-bottom:12px}
+  p{color:#444;font-size:.95rem;margin-bottom:8px;line-height:1.5}
+  .radicado{background:#f0f4f0;padding:12px;border-radius:8px;
+            font-size:1.1rem;font-weight:bold;color:#006633;
+            margin:16px 0;word-break:break-all}
+  small{color:#888;font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="check">✅</div>
+  <h2>¡Inscripción recibida!</h2>
+  <p>Hola, <strong>{{ inscripcion.nombre_completo }}</strong>.</p>
+  <p>Tu solicitud para el curso <strong>{{ inscripcion.curso.nombre_curso }}</strong>
+     ha sido registrada correctamente.</p>
+  <div class="radicado">Radicado:<br>{{ inscripcion.radicado }}</div>
+  <p>Guarda este número como comprobante. Recibirás información de confirmación.</p>
+  <small>SENA – {{ inscripcion.curso.sitio_formacion }}</small>
+</div>
+</body>
+</html>
